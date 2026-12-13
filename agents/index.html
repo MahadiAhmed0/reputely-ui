@@ -167,8 +167,8 @@ details.tbl td,details.tbl th{padding:4px 8px;text-align:left;border-bottom:1px 
 .plat-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .plat-row span{display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:var(--paper);font-size:24px}
 
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
-.tab{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--paper);border-radius:22px;padding:16px;cursor:pointer;transition:border-color .2s,transform .3s var(--ease),background .2s}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 22px}
+.tab{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--paper);border-radius:22px;padding:16px;cursor:pointer;transition:border-color .2s,background .2s}
 .tab .ic{font-size:28px;color:var(--azure);margin-bottom:8px;transition:transform .4s var(--ease)}
 .tab b{font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
 .tab span{font-size:12px;font-weight:600;line-height:1.35}
@@ -268,6 +268,7 @@ select{font:700 13.5px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink)
 
 /* branches + topics */
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ov>*,.cols>*,.duo>*,.g2>*,.fd>*,.kpis>*,.tabs>*,.posts>*,.cases>*,.ideas>*,.qrs>*{min-width:0}
 .bcards{display:grid;gap:10px}
 .bcard{display:grid;grid-template-columns:1fr auto 110px;align-items:center;gap:16px;text-align:left;font:inherit;color:inherit;background:var(--mint);border:2px solid var(--mint);border-radius:20px;padding:14px 16px;cursor:pointer;transition:border-color .2s,background .2s}
 .bcard:hover{border-color:var(--azure)}
@@ -306,6 +307,7 @@ select{font:700 13.5px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink)
 
 footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:22px 0 0;font-size:12px;font-weight:600}
 footer .logo{height:18px}
+.nw{white-space:nowrap;color:inherit}
 
 @media (max-width:1180px){
 .posts,.cases{grid-template-columns:1fr 1fr}
@@ -314,16 +316,23 @@ footer .logo{height:18px}
 }
 @media (max-width:980px){
 :root{--side:0px}
-.side{position:sticky;top:0;bottom:auto;width:auto;flex-direction:row;align-items:center;gap:8px;padding:10px 12px;overflow-x:auto;overflow-y:hidden;border-bottom:2px solid var(--mint)}
-.side .logo{height:22px;margin:0 6px 0 2px;flex:none}
-.nav{flex-direction:row}.nav-k,.who{display:none}
-.nav a{white-space:nowrap;padding:8px 10px}
+.side{position:sticky;top:0;bottom:auto;width:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 8px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 8px;overflow:visible;border-bottom:2px solid var(--mint)}
+.side .logo{height:22px;margin:0 6px 0 0;flex:none}
+.nav-k,.who{display:none}
+.nav{order:3;flex:1 0 100%;flex-direction:row;gap:6px;margin:0 -16px;padding:0 16px 2px;overflow-x:auto;overscroll-behavior-x:contain;scroll-padding-inline:16px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 28px),transparent)}
+.nav::-webkit-scrollbar{display:none}
+.nav.end{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px);mask-image:linear-gradient(90deg,transparent 0,#000 16px)}
+.nav a{flex:none;white-space:nowrap;gap:8px;padding:8px 12px;border-radius:99px;font-size:14px;background:var(--mint)}
+.nav a .ic{font-size:18px}
+.nav a[aria-current=true]{background:var(--ink);color:var(--paper)}
+.nav a[aria-current=true] .ic{color:var(--paper)}
 .nav a::after{display:none}
-.soc{order:2;flex:none;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:99px}
-.soc b{font-size:13.5px;margin:0}
+.soc{order:2;flex:none;margin-left:auto;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:99px}
+.soc b{font-size:13.5px;margin:0;white-space:nowrap}
 .soc .n,.soc .plats,.soc .need,.soc .go,.soc .radar{display:none}
 .soc .live{padding:3px 8px}
-.nav{order:3}
+.soc[aria-current=true]{outline-offset:2px}
+section[id]{scroll-margin-top:118px}
 main{padding:20px 16px 34px}
 .ov,.cols,.duo,.g2{grid-template-columns:1fr}
 .fd{grid-template-columns:1fr}
@@ -333,13 +342,21 @@ main{padding:20px 16px 34px}
 h1{font-size:34px}
 .sx{padding:24px 20px;border-radius:28px}
 .kpis{grid-template-columns:1fr}
-.tabs,.posts,.cases,.ideas{grid-template-columns:1fr}
+.posts,.cases,.ideas{grid-template-columns:1fr}
+.tabs{grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 20px}
+.tab{padding:12px;border-radius:18px}
+.tab .ic{font-size:22px;margin-bottom:4px}
+.tab b{font-size:13.5px}
+.tab span{display:none}
 .tabp{padding:18px}
 .qrs{grid-template-columns:1fr}
 .pbar{grid-template-columns:26px 76px 1fr 50px;gap:8px}
 .tbar{grid-template-columns:104px 1fr 46px}
 .bcard{grid-template-columns:1fr auto}
 .bcard>svg{display:none}
+.soc-x{display:none}
+.rep{display:grid;grid-template-columns:34px 1fr;gap:6px 14px;align-items:start}
+.rep>.btn{grid-column:2;justify-self:start;margin-top:4px}
 .head-r{width:100%}.segc{width:100%;display:grid;grid-template-columns:1.4fr 1fr 1.25fr .9fr}.segc button{padding:9px 4px;white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
@@ -353,7 +370,7 @@ h1{font-size:34px}
 <a class="soc" href="#social" aria-label="Social media intelligence. Live. 2,625 mentions this month. 1 post needs a reply today.">
 <span class="radar" aria-hidden="true"></span>
 <span class="live" aria-hidden="true"><span class="dot"></span>Live</span>
-<b aria-hidden="true">Social media intelligence</b>
+<b aria-hidden="true">Social media<span class="soc-x"> intelligence</span></b>
 <span class="n" aria-hidden="true"><strong>2,625</strong> mentions this month</span>
 <span class="plats" aria-hidden="true"><span><svg class="lg" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill="#1877f2" d="M256 128C256 57.308 198.692 0 128 0S0 57.308 0 128c0 63.888 46.808 116.843 108 126.445V165H75.5v-37H108V99.8c0-32.08 19.11-49.8 48.348-49.8C170.352 50 185 52.5 185 52.5V84h-16.14C152.959 84 148 93.867 148 103.99V128h35.5l-5.675 37H148v89.445c61.192-9.602 108-62.556 108-126.445"/><path fill="#fff" d="m177.825 165l5.675-37H148v-24.01C148 93.866 152.959 84 168.86 84H185V52.5S170.352 50 156.347 50C127.11 50 108 67.72 108 99.8V128H75.5v37H108v89.445A129 129 0 0 0 128 256a129 129 0 0 0 20-1.555V165z"/></svg></span><span><svg class="lg" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill="#0a0a08" d="M128 23.064c34.177 0 38.225.13 51.722.745c12.48.57 19.258 2.655 23.769 4.408c5.974 2.322 10.238 5.096 14.717 9.575s7.253 8.743 9.575 14.717c1.753 4.511 3.838 11.289 4.408 23.768c.615 13.498.745 17.546.745 51.723s-.13 38.226-.745 51.723c-.57 12.48-2.655 19.257-4.408 23.768c-2.322 5.974-5.096 10.239-9.575 14.718s-8.743 7.253-14.717 9.574c-4.511 1.753-11.289 3.839-23.769 4.408c-13.495.616-17.543.746-51.722.746s-38.228-.13-51.723-.746c-12.48-.57-19.257-2.655-23.768-4.408c-5.974-2.321-10.239-5.095-14.718-9.574c-4.479-4.48-7.253-8.744-9.574-14.718c-1.753-4.51-3.839-11.288-4.408-23.768c-.616-13.497-.746-17.545-.746-51.723s.13-38.225.746-51.722c.57-12.48 2.655-19.258 4.408-23.769c2.321-5.974 5.095-10.238 9.574-14.717c4.48-4.48 8.744-7.253 14.718-9.575c4.51-1.753 11.288-3.838 23.768-4.408c13.497-.615 17.545-.745 51.723-.745M128 0C93.237 0 88.878.147 75.226.77c-13.625.622-22.93 2.786-31.071 5.95c-8.418 3.271-15.556 7.648-22.672 14.764S9.991 35.738 6.72 44.155C3.555 52.297 1.392 61.602.77 75.226C.147 88.878 0 93.237 0 128s.147 39.122.77 52.774c.622 13.625 2.785 22.93 5.95 31.071c3.27 8.417 7.647 15.556 14.763 22.672s14.254 11.492 22.672 14.763c8.142 3.165 17.446 5.328 31.07 5.95c13.653.623 18.012.77 52.775.77s39.122-.147 52.774-.77c13.624-.622 22.929-2.785 31.07-5.95c8.418-3.27 15.556-7.647 22.672-14.763s11.493-14.254 14.764-22.672c3.164-8.142 5.328-17.446 5.95-31.07c.623-13.653.77-18.012.77-52.775s-.147-39.122-.77-52.774c-.622-13.624-2.786-22.929-5.95-31.07c-3.271-8.418-7.648-15.556-14.764-22.672S220.262 9.99 211.845 6.72c-8.142-3.164-17.447-5.328-31.071-5.95C167.122.147 162.763 0 128 0m0 62.27c-36.302 0-65.73 29.43-65.73 65.73s29.428 65.73 65.73 65.73c36.301 0 65.73-29.428 65.73-65.73c0-36.301-29.429-65.73-65.73-65.73m0 108.397c-23.564 0-42.667-19.103-42.667-42.667S104.436 85.333 128 85.333s42.667 19.103 42.667 42.667s-19.103 42.667-42.667 42.667m83.686-110.994c0 8.484-6.876 15.36-15.36 15.36s-15.36-6.876-15.36-15.36s6.877-15.36 15.36-15.36s15.36 6.877 15.36 15.36"/></svg></span><span><svg class="lg" viewBox="0 0 256 290" aria-hidden="true" focusable="false"><path fill="#ff004f" d="M189.72 104.421c18.678 13.345 41.56 21.197 66.273 21.197v-47.53a67 67 0 0 1-13.918-1.456v37.413c-24.711 0-47.59-7.851-66.272-21.195v96.996c0 48.523-39.356 87.855-87.9 87.855c-18.113 0-34.949-5.473-48.934-14.86c15.962 16.313 38.222 26.432 62.848 26.432c48.548 0 87.905-39.332 87.905-87.857v-96.995zm17.17-47.952c-9.546-10.423-15.814-23.893-17.17-38.785v-6.113h-13.189c3.32 18.927 14.644 35.097 30.358 44.898M69.673 225.607a40 40 0 0 1-8.203-24.33c0-22.192 18.001-40.186 40.21-40.186a40.3 40.3 0 0 1 12.197 1.883v-48.593c-4.61-.631-9.262-.9-13.912-.801v37.822a40.3 40.3 0 0 0-12.203-1.882c-22.208 0-40.208 17.992-40.208 40.187c0 15.694 8.997 29.281 22.119 35.9"/><path d="M175.803 92.849c18.683 13.344 41.56 21.195 66.272 21.195V76.631c-13.794-2.937-26.005-10.141-35.186-20.162c-15.715-9.802-27.038-25.972-30.358-44.898h-34.643v189.843c-.079 22.132-18.049 40.052-40.21 40.052c-13.058 0-24.66-6.221-32.007-15.86c-13.12-6.618-22.118-20.206-22.118-35.898c0-22.193 18-40.187 40.208-40.187c4.255 0 8.356.662 12.203 1.882v-37.822c-47.692.985-86.047 39.933-86.047 87.834c0 23.912 9.551 45.589 25.053 61.428c13.985 9.385 30.82 14.86 48.934 14.86c48.545 0 87.9-39.335 87.9-87.857z"/><path fill="#00f2ea" d="M242.075 76.63V66.516a66.3 66.3 0 0 1-35.186-10.047a66.47 66.47 0 0 0 35.186 20.163M176.53 11.57a68 68 0 0 1-.728-5.457V0h-47.834v189.845c-.076 22.13-18.046 40.05-40.208 40.05a40.06 40.06 0 0 1-18.09-4.287c7.347 9.637 18.949 15.857 32.007 15.857c22.16 0 40.132-17.918 40.21-40.05V11.571zM99.966 113.58v-10.769a89 89 0 0 0-12.061-.818C39.355 101.993 0 141.327 0 189.845c0 30.419 15.467 57.227 38.971 72.996c-15.502-15.838-25.053-37.516-25.053-61.427c0-47.9 38.354-86.848 86.048-87.833"/></svg></span><span><svg class="lg" viewBox="0 0 256 180" aria-hidden="true" focusable="false"><path fill="red" d="M250.346 28.075A32.18 32.18 0 0 0 227.69 5.418C207.824 0 127.87 0 127.87 0S47.912.164 28.046 5.582A32.18 32.18 0 0 0 5.39 28.24c-6.009 35.298-8.34 89.084.165 122.97a32.18 32.18 0 0 0 22.656 22.657c19.866 5.418 99.822 5.418 99.822 5.418s79.955 0 99.82-5.418a32.18 32.18 0 0 0 22.657-22.657c6.338-35.348 8.291-89.1-.164-123.134"/><path fill="#fff" d="m102.421 128.06l66.328-38.418l-66.328-38.418z"/></svg></span></span>
 <span class="need" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3C9.68925 3 8.23007 5.58716 5.31171 10.7615L4.94805 11.4063C2.52291 15.7061 1.31034 17.856 2.40626 19.428C3.50217 21 6.21356 21 11.6363 21H12.3637C17.7864 21 20.4978 21 21.5937 19.428C22.6897 17.856 21.4771 15.7061 19.0519 11.4063L18.6883 10.7615C15.7699 5.58716 14.3107 3 12 3Z" opacity=".5"/><path fill="currentColor" d="M12 7.25C12.4142 7.25 12.75 7.58579 12.75 8V13C12.75 13.4142 12.4142 13.75 12 13.75C11.5858 13.75 11.25 13.4142 11.25 13V8C11.25 7.58579 11.5858 7.25 12 7.25Z"/><path fill="currentColor" d="M12 17C12.5523 17 13 16.5523 13 16C13 15.4477 12.5523 15 12 15C11.4477 15 11 15.4477 11 16C11 16.5523 11.4477 17 12 17Z"/></svg>1 post needs a reply today</span>
@@ -545,7 +562,7 @@ h1{font-size:34px}
 </div>
 </div>
 
-<footer><svg class="logo" role="img" aria-label="Reputely" xmlns="http://www.w3.org/2000/svg" viewBox="-20.83 -20.83 5441.41 1146.87"><g transform="matrix(10.416667 0 0 10.416667 -145.833 -145.833)"><path d="M24 100 V30 Q24 24 30 24 H90 Q96 24 96 30 V64 A24 24 0 0 1 48 64 A12 12 0 0 1 72 64" fill="none" stroke="#0A74C9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="97" cy="101" r="7" fill="#FF3B30"/></g><g fill="#0F1A1A"><path transform="matrix(1.060000 0 0 -1.060000 1258.328 872.000)" d="M55 0L55 546L195 546L195 415L185 434Q203 503 244.5 527.5Q286 552 343 552L375 552L375 422L328 422Q273 422 239 388.5Q205 355 205 294L205 0L55 0Z"/><path transform="matrix(1.060000 0 0 -1.060000 1630.375 872.000)" d="M318 -12Q231 -12 167 26.5Q103 65 68 130Q33 195 33 274Q33 356 69.5 420Q106 484 168 521Q230 558 308 558Q373 558 423 537.5Q473 517 507.5 480Q542 443 560 394.5Q578 346 578 289Q578 273 576.5 257.5Q575 242 571 231L162 231L162 341L486 341L415 289Q425 332 414 365.5Q403 399 375.5 418.5Q348 438 308 438Q269 438 241 419Q213 400 199 363Q185 326 188 273Q184 227 199 192Q214 157 245 137.5Q276 118 320 118Q360 118 388.5 134Q417 150 433 178L553 121Q537 81 502.5 51Q468 21 421 4.5Q374 -12 318 -12Z"/><path transform="matrix(1.060000 0 0 -1.060000 2240.938 872.000)" d="M55 -200L55 546L195 546L195 442L182 472Q209 513 255.5 535.5Q302 558 362 558Q440 558 503 520Q566 482 603 417.5Q640 353 640 273Q640 194 603.5 129Q567 64 504 26Q441 -12 361 -12Q305 -12 257.5 8.5Q210 29 181 69L205 100L205 -200L55 -200ZM343 123Q385 123 417 142Q449 161 467 195Q485 229 485 273Q485 317 467 350.5Q449 384 417 403.5Q385 423 343 423Q303 423 271.5 404Q240 385 222.5 351Q205 317 205 273Q205 229 222.5 195Q240 161 271.5 142Q303 123 343 123Z"/><path transform="matrix(1.060000 0 0 -1.060000 2917.219 872.000)" d="M251 -12Q185 -12 138.5 16.5Q92 45 68 96Q44 147 44 215L44 546L194 546L194 227Q194 196 206.5 172.5Q219 149 242 136Q265 123 294 123Q324 123 346.5 136Q369 149 381.5 172.5Q394 196 394 227L394 546L544 546L544 0L404 0L404 108L412 84Q393 35 350.5 11.5Q308 -12 251 -12Z"/><path transform="matrix(1.060000 0 0 -1.060000 3515.063 872.000)" d="M318 -6Q219 -6 164.5 47.5Q110 101 110 197L110 416L18 416L18 546L23 546Q65 546 87.5 567Q110 588 110 630L110 670L260 670L260 546L388 546L388 416L260 416L260 207Q260 179 270 160.5Q280 142 301 133Q322 124 353 124Q360 124 369 125Q378 126 388 127L388 0Q373 -2 354 -4Q335 -6 318 -6Z"/><path transform="matrix(1.060000 0 0 -1.060000 3924.219 872.000)" d="M318 -12Q231 -12 167 26.5Q103 65 68 130Q33 195 33 274Q33 356 69.5 420Q106 484 168 521Q230 558 308 558Q373 558 423 537.5Q473 517 507.5 480Q542 443 560 394.5Q578 346 578 289Q578 273 576.5 257.5Q575 242 571 231L162 231L162 341L486 341L415 289Q425 332 414 365.5Q403 399 375.5 418.5Q348 438 308 438Q269 438 241 419Q213 400 199 363Q185 326 188 273Q184 227 199 192Q214 157 245 137.5Q276 118 320 118Q360 118 388.5 134Q417 150 433 178L553 121Q537 81 502.5 51Q468 21 421 4.5Q374 -12 318 -12Z"/><path transform="matrix(1.060000 0 0 -1.060000 4534.781 872.000)" d="M55 0L55 757L205 757L205 0L55 0Z"/><path transform="matrix(1.060000 0 0 -1.060000 4773.281 872.000)" d="M140 -220Q116 -220 93.5 -216Q71 -212 54 -203L54 -80Q68 -84 87 -87Q106 -90 122 -90Q166 -90 185 -69.5Q204 -49 216 -23L253 62L251 -63L11 546L172 546L331 113L271 113L430 546L591 546L357 -51Q335 -107 303 -145Q271 -183 230.5 -201.5Q190 -220 140 -220Z"/></g></svg><span>Tarka Table · Sample data · Questions? Call +880 1791-751468</span></footer>
+<footer><svg class="logo" role="img" aria-label="Reputely" xmlns="http://www.w3.org/2000/svg" viewBox="-20.83 -20.83 5441.41 1146.87"><g transform="matrix(10.416667 0 0 10.416667 -145.833 -145.833)"><path d="M24 100 V30 Q24 24 30 24 H90 Q96 24 96 30 V64 A24 24 0 0 1 48 64 A12 12 0 0 1 72 64" fill="none" stroke="#0A74C9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="97" cy="101" r="7" fill="#FF3B30"/></g><g fill="#0F1A1A"><path transform="matrix(1.060000 0 0 -1.060000 1258.328 872.000)" d="M55 0L55 546L195 546L195 415L185 434Q203 503 244.5 527.5Q286 552 343 552L375 552L375 422L328 422Q273 422 239 388.5Q205 355 205 294L205 0L55 0Z"/><path transform="matrix(1.060000 0 0 -1.060000 1630.375 872.000)" d="M318 -12Q231 -12 167 26.5Q103 65 68 130Q33 195 33 274Q33 356 69.5 420Q106 484 168 521Q230 558 308 558Q373 558 423 537.5Q473 517 507.5 480Q542 443 560 394.5Q578 346 578 289Q578 273 576.5 257.5Q575 242 571 231L162 231L162 341L486 341L415 289Q425 332 414 365.5Q403 399 375.5 418.5Q348 438 308 438Q269 438 241 419Q213 400 199 363Q185 326 188 273Q184 227 199 192Q214 157 245 137.5Q276 118 320 118Q360 118 388.5 134Q417 150 433 178L553 121Q537 81 502.5 51Q468 21 421 4.5Q374 -12 318 -12Z"/><path transform="matrix(1.060000 0 0 -1.060000 2240.938 872.000)" d="M55 -200L55 546L195 546L195 442L182 472Q209 513 255.5 535.5Q302 558 362 558Q440 558 503 520Q566 482 603 417.5Q640 353 640 273Q640 194 603.5 129Q567 64 504 26Q441 -12 361 -12Q305 -12 257.5 8.5Q210 29 181 69L205 100L205 -200L55 -200ZM343 123Q385 123 417 142Q449 161 467 195Q485 229 485 273Q485 317 467 350.5Q449 384 417 403.5Q385 423 343 423Q303 423 271.5 404Q240 385 222.5 351Q205 317 205 273Q205 229 222.5 195Q240 161 271.5 142Q303 123 343 123Z"/><path transform="matrix(1.060000 0 0 -1.060000 2917.219 872.000)" d="M251 -12Q185 -12 138.5 16.5Q92 45 68 96Q44 147 44 215L44 546L194 546L194 227Q194 196 206.5 172.5Q219 149 242 136Q265 123 294 123Q324 123 346.5 136Q369 149 381.5 172.5Q394 196 394 227L394 546L544 546L544 0L404 0L404 108L412 84Q393 35 350.5 11.5Q308 -12 251 -12Z"/><path transform="matrix(1.060000 0 0 -1.060000 3515.063 872.000)" d="M318 -6Q219 -6 164.5 47.5Q110 101 110 197L110 416L18 416L18 546L23 546Q65 546 87.5 567Q110 588 110 630L110 670L260 670L260 546L388 546L388 416L260 416L260 207Q260 179 270 160.5Q280 142 301 133Q322 124 353 124Q360 124 369 125Q378 126 388 127L388 0Q373 -2 354 -4Q335 -6 318 -6Z"/><path transform="matrix(1.060000 0 0 -1.060000 3924.219 872.000)" d="M318 -12Q231 -12 167 26.5Q103 65 68 130Q33 195 33 274Q33 356 69.5 420Q106 484 168 521Q230 558 308 558Q373 558 423 537.5Q473 517 507.5 480Q542 443 560 394.5Q578 346 578 289Q578 273 576.5 257.5Q575 242 571 231L162 231L162 341L486 341L415 289Q425 332 414 365.5Q403 399 375.5 418.5Q348 438 308 438Q269 438 241 419Q213 400 199 363Q185 326 188 273Q184 227 199 192Q214 157 245 137.5Q276 118 320 118Q360 118 388.5 134Q417 150 433 178L553 121Q537 81 502.5 51Q468 21 421 4.5Q374 -12 318 -12Z"/><path transform="matrix(1.060000 0 0 -1.060000 4534.781 872.000)" d="M55 0L55 757L205 757L205 0L55 0Z"/><path transform="matrix(1.060000 0 0 -1.060000 4773.281 872.000)" d="M140 -220Q116 -220 93.5 -216Q71 -212 54 -203L54 -80Q68 -84 87 -87Q106 -90 122 -90Q166 -90 185 -69.5Q204 -49 216 -23L253 62L251 -63L11 546L172 546L331 113L271 113L430 546L591 546L357 -51Q335 -107 303 -145Q271 -183 230.5 -201.5Q190 -220 140 -220Z"/></g></svg><span>Tarka Table · Sample data · Questions? Call <a class="nw" href="tel:+8801791751468">+880 1791-751468</a></span></footer>
 </main>
 <div class="tip" id="tip" role="presentation"></div>
 
@@ -699,7 +716,14 @@ $('p4').onclick=e=>{const b=e.target.closest('button');if(!b)return;
 
 /* active section in the sidebar */
 const links=[...document.querySelectorAll('.nav a,.soc')];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-35% 0px -60% 0px'});
+const navRow=document.querySelector('.nav');
+const navEnd=()=>navRow.classList.toggle('end',navRow.scrollLeft+navRow.clientWidth>=navRow.scrollWidth-2);
+navRow.addEventListener('scroll',navEnd,{passive:true});addEventListener('resize',navEnd);navEnd();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;links.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id));
+  /* on phones and tablets the links are one scrolling row: keep the current one in view */
+  const cur=navRow.querySelector('a[aria-current=true]');
+  if(cur&&innerWidth<=980){const l=cur.getBoundingClientRect().left-navRow.getBoundingClientRect().left+navRow.scrollLeft,r=l+cur.offsetWidth;if(l<navRow.scrollLeft+16||r>navRow.scrollLeft+navRow.clientWidth-28)navRow.scrollLeft=l-16}
+}),{rootMargin:'-35% 0px -60% 0px'});
 ['overview','social','feedback','branches','topics','actions','reports'].forEach(id=>io.observe($(id)));
 
 render();
@@ -712,7 +736,7 @@ if(window.Lenis){
   lenis=new Lenis({lerp:.11,smoothWheel:true});
   lenis.on('scroll',ScrollTrigger.update);
   const raf=t=>lenis.raf(t*1000);gsap.ticker.add(raf);gsap.ticker.lagSmoothing(0);
-  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');const el=id.length>1&&document.querySelector(id);if(!el)return;e.preventDefault();lenis.scrollTo(el,{offset:innerWidth<980?-70:-16,duration:1.1});history.replaceState(null,'',id);if(id==='#main'||el.tabIndex>=0)el.focus({preventScroll:true})}));
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');const el=id.length>1&&document.querySelector(id);if(!el)return;e.preventDefault();lenis.scrollTo(el,{offset:innerWidth<=980?-118:-16,duration:1.1});history.replaceState(null,'',id);if(id==='#main'||el.tabIndex>=0)el.focus({preventScroll:true})}));
   addEventListener('pagehide',()=>{gsap.ticker.remove(raf);lenis.destroy()});
 }
 gsap.timeline({defaults:{ease:'power4.out'}})
@@ -728,7 +752,7 @@ ScrollTrigger.batch('#social .rv',{start:'top 90%',once:true,onEnter:els=>gsap.t
 gsap.set('.pbar .t i',{width:0});
 ScrollTrigger.create({trigger:'#social',start:'top 75%',once:true,onEnter:()=>{
   document.querySelectorAll('.kpi b').forEach(b=>{b.textContent='0'+(b.dataset.suffix||'');count(b,+b.dataset.count,0,b.dataset.suffix||'')});
-  gsap.from('.tab',{y:24,opacity:0,duration:.7,stagger:.07,ease:'power3.out',delay:.2});
+  gsap.from('.tab',{y:24,opacity:0,duration:.7,stagger:.07,ease:'power3.out',delay:.2,clearProps:'transform,opacity'});
   bars($('p1'));
 }});
 /* the social section's rings stop sweeping when off screen */
